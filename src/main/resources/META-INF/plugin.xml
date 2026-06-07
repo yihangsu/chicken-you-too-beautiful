@@ -1,0 +1,25 @@
+<idea-plugin>
+    <id>com.jntm.chickenyoutoobeautiful</id>
+    <name>Chicken You Too Beautiful</name>
+    <vendor>hang</vendor>
+
+    <description>
+        A playful IntelliJ IDEA plugin with practice-time stats, build celebrations,
+        an IDE background, a progress-bar mascot, and a charge-based basketball mini-game.
+    </description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.jntm.cytb.settings.CytbSettingsState"/>
+        <projectService serviceImplementation="com.jntm.cytb.service.CytbProjectService"/>
+        <toolWindow id="Chicken You Too Beautiful"
+                    anchor="right"
+                    icon="/icons/basketball.png"
+                    factoryClass="com.jntm.cytb.toolwindow.CytbToolWindowFactory"/>
+        <postStartupActivity implementation="com.jntm.cytb.listeners.CytbStartupActivity"/>
+        <notificationGroup id="CYTB.Notifications" displayType="BALLOON"/>
+    </extensions>
+
+</idea-plugin>
