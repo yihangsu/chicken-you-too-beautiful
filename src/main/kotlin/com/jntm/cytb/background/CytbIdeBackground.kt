@@ -5,7 +5,7 @@ import com.intellij.openapi.application.PathManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.wm.impl.IdeBackgroundUtil
-import com.intellij.util.ui.UIUtil
+import com.intellij.ui.JBColor
 import com.jntm.cytb.settings.CytbSettingsState
 import java.nio.file.Files
 import java.nio.file.Path
@@ -60,8 +60,8 @@ object CytbIdeBackground {
     }
 
     private fun exportBackgroundImage(): Path {
-        val resourcePath = if (UIUtil.isUnderDarcula()) RESOURCE_PATH else LIGHT_RESOURCE_PATH
-        val fileName = if (UIUtil.isUnderDarcula()) EXPORTED_FILE_NAME else EXPORTED_LIGHT_FILE_NAME
+        val resourcePath = if (isDarkTheme()) RESOURCE_PATH else LIGHT_RESOURCE_PATH
+        val fileName = if (isDarkTheme()) EXPORTED_FILE_NAME else EXPORTED_LIGHT_FILE_NAME
         val target = PathManager.getConfigDir().resolve("cytb").resolve(fileName)
         Files.createDirectories(target.parent)
 
@@ -77,9 +77,11 @@ object CytbIdeBackground {
 
     private fun effectiveOpacity(opacityPercent: Int): Int {
         val bounded = opacityPercent.coerceIn(0, 40)
-        if (bounded == 0 || UIUtil.isUnderDarcula()) return bounded
+        if (bounded == 0 || isDarkTheme()) return bounded
         return bounded.coerceAtLeast(24)
     }
+
+    private fun isDarkTheme(): Boolean = !JBColor.isBright()
 
     private fun setBackground(properties: PropertiesComponent, spec: String) {
         rememberPreviousValue(properties, IdeBackgroundUtil.EDITOR_PROP)

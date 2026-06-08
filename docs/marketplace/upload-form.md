@@ -14,6 +14,14 @@ com.jntm.chickenyoutoobeautiful
 
 hang
 
+## Vendor Email
+
+1143543316@qq.com
+
+## Vendor URL
+
+https://github.com/yihangsu/chicken-you-too-beautiful
+
 ## Price
 
 Free
@@ -26,13 +34,19 @@ A playful IntelliJ IDEA companion with build/run celebration popups, a themed ba
 
 IntelliJ IDEA 2024.3+
 
+Since build: 243
+
+Until build: (leave empty)
+
 ## Tags
 
 fun, productivity, build, progress, game, theme
 
 ## Support
 
-TODO: add support email, GitHub Issues URL, or another support channel before submitting.
+Email: 1143543316@qq.com
+
+Issue tracker: https://github.com/yihangsu/chicken-you-too-beautiful/issues
 
 ## Notes for Reviewer
 

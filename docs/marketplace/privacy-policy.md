@@ -10,4 +10,4 @@ The plugin does not send analytics, telemetry, source code, project files, logs,
 
 The plugin may copy bundled visual assets to the local IntelliJ IDEA configuration directory so that IDEA can display the background image. This happens locally on the user's machine.
 
-For support, use the support contact listed on the JetBrains Marketplace plugin page.
+For support, contact 1143543316@qq.com or open an issue at https://github.com/yihangsu/chicken-you-too-beautiful/issues

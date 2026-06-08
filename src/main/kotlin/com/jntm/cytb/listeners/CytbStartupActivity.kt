@@ -10,15 +10,15 @@ import com.intellij.openapi.compiler.CompilationStatusListener
 import com.intellij.openapi.compiler.CompileContext
 import com.intellij.openapi.compiler.CompilerTopics
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.startup.StartupActivity
+import com.intellij.openapi.startup.ProjectActivity
 import com.jntm.cytb.background.CytbIdeBackground
 import com.jntm.cytb.model.CytbEvent
 import com.jntm.cytb.overlay.CytbCelebrationOverlay
 import com.jntm.cytb.progress.CytbProgressBarInstaller
 import com.jntm.cytb.service.CytbProjectService
 
-class CytbStartupActivity : StartupActivity.DumbAware {
-    override fun runActivity(project: Project) {
+class CytbStartupActivity : ProjectActivity {
+    override suspend fun execute(project: Project) {
         CytbProgressBarInstaller.install()
         CytbIdeBackground.refreshIfInstalled(project)
         val service = project.getService(CytbProjectService::class.java)

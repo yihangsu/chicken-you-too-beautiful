@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.jntm"
-version = "0.1.0"
+version = "0.1.1"
 
 java {
     toolchain {
@@ -39,15 +39,15 @@ intellijPlatform {
         """.trimIndent()
         changeNotes = """
             <ul>
-              <li>Added build/run celebration popups.</li>
-              <li>Added dark and light IDE background support.</li>
-              <li>Added basketball tool window with scoring and compact settings.</li>
-              <li>Added progress-bar mascot animation.</li>
+              <li>Migrated to ProjectActivity for project startup.</li>
+              <li>Replaced deprecated theme detection API with JBColor.isBright().</li>
             </ul>
         """.trimIndent()
 
         vendor {
             name = "hang"
+            email = "1143543316@qq.com"
+            url = "https://github.com/yihangsu/chicken-you-too-beautiful"
         }
 
         ideaVersion {
